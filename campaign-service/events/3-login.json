@@ -1,0 +1,17 @@
+{
+  "version": "2.0",
+  "rawPath": "/api/tokens",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/api/tokens",
+      "sourceIp": "127.0.0.1"
+    }
+  },
+  "isBase64Encoded": false,
+  "body": "{\"email\": \"layla@example.org\", \"password\": \"Password123\"}"
+}

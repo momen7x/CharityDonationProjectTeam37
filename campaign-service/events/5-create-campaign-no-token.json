@@ -1,0 +1,17 @@
+{
+  "version": "2.0",
+  "rawPath": "/api/campaigns",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/api/campaigns",
+      "sourceIp": "127.0.0.1"
+    }
+  },
+  "isBase64Encoded": false,
+  "body": "{\"title\": \"Winter Drive\", \"deadline\": \"2030-12-31\", \"items\": [{\"name\": \"Blankets\", \"target\": 100}]}"
+}
