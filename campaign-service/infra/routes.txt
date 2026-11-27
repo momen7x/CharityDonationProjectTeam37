@@ -1,0 +1,12 @@
+GET /api/health/campaigns
+POST /api/users
+POST /api/tokens
+GET /api/campaigns
+POST /api/campaigns
+GET /api/campaigns/{id}
+PATCH /api/campaigns/{id}/status
+OPTIONS /api/users
+OPTIONS /api/tokens
+OPTIONS /api/campaigns
+OPTIONS /api/campaigns/{id}
+OPTIONS /api/campaigns/{id}/status
