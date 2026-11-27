@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1240" viewBox="0 0 1560 1240" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect width="1560" height="1240" fill="#FFFFFF"/>
+<text x="40" y="40" font-size="24" font-weight="bold" fill="#1E293B" text-anchor="start">Charity Donation Drive: data model (4 DynamoDB tables)</text>
+<text x="40" y="64" font-size="13" font-weight="normal" fill="#64748B" text-anchor="start">Each table belongs to one service. Relationships are logical (DynamoDB has no foreign keys): the services check them in code, through the owning service.</text>
+<rect x="580" y="100" width="400" height="278" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M580,110 a10,10 0 0 1 10,-10 h380 a10,10 0 0 1 10,10 v42 h-400 z" fill="#0F766E"/>
+<text x="594" y="122" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="start">CharityCampaigns</text>
+<text x="594" y="141" font-size="12" font-weight="normal" fill="#FFFFFF" text-anchor="start">Campaign service · Dahab</text>
+<rect x="581" y="152" width="398" height="24" fill="#E6F4F1"/>
+<rect x="590" y="157" width="26" height="15" rx="3" fill="#0F766E"/>
+<text x="603" y="168.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="624" y="169" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="start">id</text>
+<text x="968" y="169" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">c_&lt;uuid&gt;</text>
+<text x="624" y="193" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">title</text>
+<text x="968" y="193" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">3 to 80 chars</text>
+<rect x="581" y="200" width="398" height="24" fill="#E6F4F1"/>
+<text x="624" y="217" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">description</text>
+<text x="968" y="217" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">up to 500 chars</text>
+<text x="624" y="241" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">deadline</text>
+<text x="968" y="241" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">future date, ISO</text>
+<rect x="581" y="248" width="398" height="24" fill="#E6F4F1"/>
+<text x="624" y="265" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">items</text>
+<text x="968" y="265" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">[{ name, target }], 1 to 10</text>
+<text x="624" y="289" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">status</text>
+<text x="968" y="289" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">open | closed | completed</text>
+<rect x="581" y="296" width="398" height="24" fill="#E6F4F1"/>
+<text x="624" y="313" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">closedReason</text>
+<text x="968" y="313" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">deadline | organizer | targets_met</text>
+<rect x="590" y="325" width="26" height="15" rx="3" fill="#475569"/>
+<text x="603" y="336.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="624" y="337" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">createdBy</text>
+<text x="968" y="337" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">→ Users.id (organizer)</text>
+<rect x="581" y="344" width="398" height="24" fill="#E6F4F1"/>
+<text x="624" y="361" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">createdAt</text>
+<text x="968" y="361" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">ISO time</text>
+<rect x="580" y="560" width="400" height="326" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+<path d="M580,570 a10,10 0 0 1 10,-10 h380 a10,10 0 0 1 10,10 v42 h-400 z" fill="#B45309"/>
+<text x="594" y="582" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="start">CharityPledges</text>
+<text x="594" y="601" font-size="12" font-weight="normal" fill="#FFFFFF" text-anchor="start">Pledge service · Ashraf</text>
+<rect x="581" y="612" width="398" height="24" fill="#FDF1E3"/>
+<rect x="590" y="617" width="26" height="15" rx="3" fill="#B45309"/>
+<text x="603" y="628.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="624" y="629" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="start">id</text>
+<text x="968" y="629" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">p_&lt;uuid&gt;</text>
+<rect x="590" y="641" width="26" height="15" rx="3" fill="#475569"/>
+<text x="603" y="652.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="624" y="653" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">campaignId</text>
+<text x="968" y="653" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">→ Campaigns.id</text>
+<rect x="581" y="660" width="398" height="24" fill="#FDF1E3"/>
+<text x="624" y="677" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">campaignTitle</text>
+<text x="968" y="677" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">copy, for display</text>
+<rect x="590" y="689" width="26" height="15" rx="3" fill="#475569"/>
+<text x="603" y="700.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="624" y="701" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">donorId</text>
+<text x="968" y="701" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">→ Users.id (donor)</text>
+<rect x="581" y="708" width="398" height="24" fill="#FDF1E3"/>
+<text x="624" y="725" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">donorName</text>
+<text x="968" y="725" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">copy, for display</text>
+<text x="624" y="749" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">item</text>
+<text x="968" y="749" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">must be in the campaign</text>
+<rect x="581" y="756" width="398" height="24" fill="#FDF1E3"/>
+<text x="624" y="773" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">quantity</text>
+<text x="968" y="773" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">whole number</text>
+<text x="624" y="797" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">received</text>
+<text x="968" y="797" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">0 up to quantity</text>
+<rect x="581" y="804" width="398" height="24" fill="#FDF1E3"/>
+<text x="624" y="821" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">status</text>
+<text x="968" y="821" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">pledged|partial|fulfilled|cancelled|expired</text>
+<text x="624" y="845" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">createdAt</text>
+<text x="968" y="845" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">ISO time</text>
+<rect x="581" y="852" width="398" height="24" fill="#FDF1E3"/>
+<text x="624" y="869" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">expiresAt</text>
+<text x="968" y="869" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">created + 7 days</text>
+<rect x="40" y="330" width="400" height="206" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+<path d="M40,340 a10,10 0 0 1 10,-10 h380 a10,10 0 0 1 10,10 v42 h-400 z" fill="#0F766E"/>
+<text x="54" y="352" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="start">CharityUsers</text>
+<text x="54" y="371" font-size="12" font-weight="normal" fill="#FFFFFF" text-anchor="start">Campaign service · Dahab</text>
+<rect x="41" y="382" width="398" height="24" fill="#E6F4F1"/>
+<rect x="50" y="387" width="26" height="15" rx="3" fill="#0F766E"/>
+<text x="63" y="398.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="84" y="399" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="start">email</text>
+<text x="428" y="399" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">partition key, unique</text>
+<text x="84" y="423" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">id</text>
+<text x="428" y="423" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">u_&lt;uuid&gt;, goes into the token</text>
+<rect x="41" y="430" width="398" height="24" fill="#E6F4F1"/>
+<text x="84" y="447" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">name</text>
+<text x="428" y="447" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">text</text>
+<text x="84" y="471" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">role</text>
+<text x="428" y="471" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">donor | organizer</text>
+<rect x="41" y="478" width="398" height="24" fill="#E6F4F1"/>
+<text x="84" y="495" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">passwordHash</text>
+<text x="428" y="495" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">hash only, never the password</text>
+<text x="84" y="519" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">createdAt</text>
+<text x="428" y="519" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">ISO time</text>
+<rect x="1120" y="330" width="400" height="230" rx="10" fill="#FFFFFF" stroke="#4338CA" stroke-width="2.2"/>
+<path d="M1120,340 a10,10 0 0 1 10,-10 h380 a10,10 0 0 1 10,10 v42 h-400 z" fill="#4338CA"/>
+<text x="1134" y="352" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="start">CharityDonations</text>
+<text x="1134" y="371" font-size="12" font-weight="normal" fill="#FFFFFF" text-anchor="start">Donation and Progress service · Moamen</text>
+<rect x="1121" y="382" width="398" height="24" fill="#ECEBFA"/>
+<rect x="1130" y="387" width="26" height="15" rx="3" fill="#4338CA"/>
+<text x="1143" y="398.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="1164" y="399" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="start">id</text>
+<text x="1508" y="399" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">d_&lt;uuid&gt;</text>
+<rect x="1130" y="411" width="26" height="15" rx="3" fill="#475569"/>
+<text x="1143" y="422.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="1164" y="423" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">pledgeId</text>
+<text x="1508" y="423" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">→ Pledges.id</text>
+<rect x="1121" y="430" width="398" height="24" fill="#ECEBFA"/>
+<rect x="1130" y="435" width="26" height="15" rx="3" fill="#475569"/>
+<text x="1143" y="446.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="1164" y="447" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">campaignId</text>
+<text x="1508" y="447" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">→ Campaigns.id</text>
+<text x="1164" y="471" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">item</text>
+<text x="1508" y="471" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">copied from the pledge</text>
+<rect x="1121" y="478" width="398" height="24" fill="#ECEBFA"/>
+<text x="1164" y="495" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">quantityReceived</text>
+<text x="1508" y="495" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">1 up to what is still pledged</text>
+<rect x="1130" y="507" width="26" height="15" rx="3" fill="#475569"/>
+<text x="1143" y="518.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="1164" y="519" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">confirmedBy</text>
+<text x="1508" y="519" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">→ Users.id (organizer)</text>
+<rect x="1121" y="526" width="398" height="24" fill="#ECEBFA"/>
+<text x="1164" y="543" font-size="13" font-weight="normal" fill="#1E293B" text-anchor="start">createdAt</text>
+<text x="1508" y="543" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">ISO time</text>
+<path d="M440,400 L510,400 L510,250 L580,250" fill="none" stroke="#334155" stroke-width="2.2"/>
+<path d="M454.0,392.0 L454.0,408.0" stroke="#334155" stroke-width="2.6"/>
+<path d="M564.0,250.0 L580.0,250.0" stroke="none"/>
+<path d="M564.0,250.0 L580.0,242.0" stroke="#334155" stroke-width="2"/>
+<path d="M564.0,250.0 L580.0,250.0" stroke="none"/>
+<path d="M564.0,250.0 L580.0,250.0" stroke="#334155" stroke-width="2"/>
+<path d="M564.0,250.0 L580.0,250.0" stroke="none"/>
+<path d="M564.0,250.0 L580.0,258.0" stroke="#334155" stroke-width="2"/>
+<text x="500" y="330" font-size="12" font-weight="bold" fill="#334155" text-anchor="end">createdBy</text>
+<path d="M440,480 L510,480 L510,700 L580,700" fill="none" stroke="#334155" stroke-width="2.2"/>
+<path d="M454.0,472.0 L454.0,488.0" stroke="#334155" stroke-width="2.6"/>
+<path d="M564.0,700.0 L580.0,700.0" stroke="none"/>
+<path d="M564.0,700.0 L580.0,692.0" stroke="#334155" stroke-width="2"/>
+<path d="M564.0,700.0 L580.0,700.0" stroke="none"/>
+<path d="M564.0,700.0 L580.0,700.0" stroke="#334155" stroke-width="2"/>
+<path d="M564.0,700.0 L580.0,700.0" stroke="none"/>
+<path d="M564.0,700.0 L580.0,708.0" stroke="#334155" stroke-width="2"/>
+<text x="500" y="610" font-size="12" font-weight="bold" fill="#334155" text-anchor="end">donorId</text>
+<path d="M780,378 L780,560" fill="none" stroke="#334155" stroke-width="2.2"/>
+<path d="M788.0,392.0 L772.0,392.0" stroke="#334155" stroke-width="2.6"/>
+<path d="M780.0,544.0 L780.0,560.0" stroke="none"/>
+<path d="M780.0,544.0 L788.0,560.0" stroke="#334155" stroke-width="2"/>
+<path d="M780.0,544.0 L780.0,560.0" stroke="none"/>
+<path d="M780.0,544.0 L780.0,560.0" stroke="#334155" stroke-width="2"/>
+<path d="M780.0,544.0 L780.0,560.0" stroke="none"/>
+<path d="M780.0,544.0 L772.0,560.0" stroke="#334155" stroke-width="2"/>
+<text x="796" y="480" font-size="12" font-weight="bold" fill="#334155" text-anchor="start">campaignId</text>
+<path d="M980,250 L1050,250 L1050,400 L1120,400" fill="none" stroke="#334155" stroke-width="2.2"/>
+<path d="M994.0,242.0 L994.0,258.0" stroke="#334155" stroke-width="2.6"/>
+<path d="M1104.0,400.0 L1120.0,400.0" stroke="none"/>
+<path d="M1104.0,400.0 L1120.0,392.0" stroke="#334155" stroke-width="2"/>
+<path d="M1104.0,400.0 L1120.0,400.0" stroke="none"/>
+<path d="M1104.0,400.0 L1120.0,400.0" stroke="#334155" stroke-width="2"/>
+<path d="M1104.0,400.0 L1120.0,400.0" stroke="none"/>
+<path d="M1104.0,400.0 L1120.0,408.0" stroke="#334155" stroke-width="2"/>
+<text x="1058" y="300" font-size="12" font-weight="bold" fill="#334155" text-anchor="start">campaignId</text>
+<path d="M980,700 L1050,700 L1050,480 L1120,480" fill="none" stroke="#334155" stroke-width="2.2"/>
+<path d="M994.0,692.0 L994.0,708.0" stroke="#334155" stroke-width="2.6"/>
+<path d="M1104.0,480.0 L1120.0,480.0" stroke="none"/>
+<path d="M1104.0,480.0 L1120.0,472.0" stroke="#334155" stroke-width="2"/>
+<path d="M1104.0,480.0 L1120.0,480.0" stroke="none"/>
+<path d="M1104.0,480.0 L1120.0,480.0" stroke="#334155" stroke-width="2"/>
+<path d="M1104.0,480.0 L1120.0,480.0" stroke="none"/>
+<path d="M1104.0,480.0 L1120.0,488.0" stroke="#334155" stroke-width="2"/>
+<text x="1058" y="610" font-size="12" font-weight="bold" fill="#334155" text-anchor="start">pledgeId</text>
+<text x="1085" y="560" font-size="1" font-weight="normal" fill="#1E293B" text-anchor="start"></text>
+<text x="1120" y="588" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="start">confirmedBy is also a reference to Users.id (not drawn).</text>
+<text x="40" y="916" font-size="15" font-weight="bold" fill="#1E293B" text-anchor="start">Which service uses which entity</text>
+<rect x="40" y="930" width="1170" height="188" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="40" y="930" width="150" height="28" fill="#1E293B"/>
+<text x="50" y="949" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="start">Entity</text>
+<rect x="190" y="930" width="330" height="28" fill="#1E293B"/>
+<text x="200" y="949" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="start">Campaign service (Dahab)</text>
+<rect x="520" y="930" width="330" height="28" fill="#1E293B"/>
+<text x="530" y="949" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="start">Pledge service (Ashraf)</text>
+<rect x="850" y="930" width="360" height="28" fill="#1E293B"/>
+<text x="860" y="949" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="start">Donation and Progress (Moamen)</text>
+<rect x="40" y="958" width="150" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="50" y="982" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="start">Users</text>
+<rect x="190" y="958" width="330" height="40" fill="#DCFCE7"/>
+<rect x="190" y="958" width="330" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="200" y="982" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">owns: read and write</text>
+<rect x="520" y="958" width="330" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="530" y="982" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">not used</text>
+<rect x="850" y="958" width="360" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="860" y="982" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">reads the donor e-mail, through the Campaign service</text>
+<rect x="40" y="998" width="150" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="50" y="1022" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="start">Campaigns</text>
+<rect x="190" y="998" width="330" height="40" fill="#DCFCE7"/>
+<rect x="190" y="998" width="330" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="200" y="1022" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">owns: read and write</text>
+<rect x="520" y="998" width="330" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="530" y="1022" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">reads, through the Campaign service</text>
+<rect x="850" y="998" width="360" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="860" y="1015" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">reads, and sets "completed", through the Campaign</text>
+<text x="860" y="1030" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">service</text>
+<rect x="40" y="1038" width="150" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="50" y="1062" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="start">Pledges</text>
+<rect x="190" y="1038" width="330" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="200" y="1062" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">not used</text>
+<rect x="520" y="1038" width="330" height="40" fill="#DCFCE7"/>
+<rect x="520" y="1038" width="330" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="530" y="1062" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">owns: read and write</text>
+<rect x="850" y="1038" width="360" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="860" y="1062" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">reads and records receipts, through the Pledge service</text>
+<rect x="40" y="1078" width="150" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="50" y="1102" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="start">Donations</text>
+<rect x="190" y="1078" width="330" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="200" y="1095" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">reads progress (percent funded), through the</text>
+<text x="200" y="1110" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">Donation service</text>
+<rect x="520" y="1078" width="330" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="530" y="1095" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">reads progress (over-pledge check), through the</text>
+<text x="530" y="1110" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">Donation service</text>
+<rect x="850" y="1078" width="360" height="40" fill="#DCFCE7"/>
+<rect x="850" y="1078" width="360" height="40" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="860" y="1102" font-size="12" font-weight="normal" fill="#1E293B" text-anchor="start">owns: read and write</text>
+<text x="40" y="1152" font-size="12.5" font-weight="normal" fill="#64748B" text-anchor="start">• No service reads another service's table directly: the IAM policy of each Lambda lists only its own tables, and other data is fetched through the owning service.</text>
+<text x="40" y="1172" font-size="12.5" font-weight="normal" fill="#64748B" text-anchor="start">• A campaign's items are stored inside the campaign record (1 to 10 entries), not in a separate table.</text>
+<text x="40" y="1192" font-size="12.5" font-weight="normal" fill="#64748B" text-anchor="start">• campaignTitle and donorName in Pledges are copies for display; the Campaign service stays the source of truth.</text>
+<text x="40" y="1212" font-size="12.5" font-weight="normal" fill="#64748B" text-anchor="start">• Notation: PK = partition key, FK = logical reference, bar = the "one" side, crow's foot = the "many" side.</text>
+</svg>
