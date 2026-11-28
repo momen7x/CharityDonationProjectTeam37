@@ -1,7 +1,7 @@
-# Every terminal command given during the project (extracted from the chat export)
+# Every terminal command given during the project
 
-Extracted automatically, in chat order, with the time of the request that led to each block. Some blocks were examples, were later replaced,
-or failed: check the time against the chat. Secrets are redacted. Run commands from the project folder.
+with the time of the request that led to each block. Some blocks were examples, were later replaced,
+or failed. Secrets are redacted. Run commands from the project folder.
 
 ## 1. 2026-11-21 01:01:26
 
